@@ -1,0 +1,410 @@
+/* ============================================
+   Dashboard – Two-Tier Circular Design System
+   Small (230px) = Stats | Large (310px) = Interactive
+   ============================================ */
+
+/* ---- Top Row: Small Circles ---- */
+.dash-circles-row {
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+/* ---- Bottom Row: Large Circles ---- */
+.dash-bottom-row {
+  display: flex;
+  justify-content: center;
+  gap: 72px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   SMALL CIRCLE CARD (230 × 230)
+   ============================================ */
+.circle-card {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  position: relative;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.circle-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-300);
+}
+
+.circle-card:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Arrow indicator */
+.circle-card .circle-arrow {
+  position: absolute;
+  bottom: 28px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.25s ease;
+  color: var(--text-muted);
+}
+
+.circle-card:hover .circle-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Wrapper + Tooltip */
+.circle-card-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circle-card-wrapper .circle-tooltip {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--gray-900);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.circle-card-wrapper .circle-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 5px 5px 5px;
+  border-style: solid;
+  border-color: transparent transparent var(--gray-900) transparent;
+}
+
+.circle-card-wrapper:hover .circle-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Icon badge */
+.circle-card .circle-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.circle-card .circle-card-icon.success { background: var(--success-light); color: var(--success); }
+.circle-card .circle-card-icon.warning { background: var(--warning-light); color: var(--warning); }
+.circle-card .circle-card-icon.info    { background: var(--info-light);    color: var(--info);    }
+
+/* Values */
+.circle-card .cc-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.circle-card .cc-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+}
+
+/* ---- Progress Ring (Rooms Available) ---- */
+.progress-circle-card { position: relative; }
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+  position: absolute;
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: var(--gray-100);
+  stroke-width: 5;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   LARGE CIRCLE — Recent Bookings (310 × 310)
+   ============================================ */
+.booking-circle-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.booking-circle {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--primary-50), var(--bg-card));
+  border: 2px solid var(--primary-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.booking-circle:hover:not(.expanded) {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(99, 102, 241, 0.12);
+  border-color: var(--primary-300);
+}
+
+.booking-circle .bc-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+  padding: 20px;
+}
+
+.booking-circle .bc-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+  transition: all 0.3s ease;
+}
+
+.booking-circle .bc-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.booking-circle .bc-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-600);
+  background: var(--primary-100);
+  padding: 3px 16px;
+  border-radius: var(--radius-full);
+}
+
+/* Pulse glow */
+.booking-circle:not(.expanded)::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-200), transparent);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.booking-circle:not(.expanded):hover::after {
+  opacity: 0.5;
+  animation: pulseRing 2s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.012); }
+}
+
+/* Expanded → rounded rectangle */
+.booking-circle.expanded {
+  width: 540px;
+  height: auto;
+  min-height: 310px;
+  border-radius: var(--radius-lg);
+  border-color: var(--border-color);
+  background: var(--bg-card);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.booking-circle.expanded .bc-inner {
+  flex-direction: row;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  gap: 14px;
+}
+
+.booking-circle.expanded .bc-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.booking-circle .bc-table-area {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.booking-circle.expanded .bc-table-area {
+  opacity: 1;
+  max-height: 450px;
+}
+
+/* ============================================
+   LARGE CIRCLE — Room Status Pie (310 × 310)
+   ============================================ */
+.room-pie-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.room-pie-circle {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+.room-pie-circle:hover:not(.expanded) {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-300);
+}
+
+.room-pie-circle .rp-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  transition: all 0.3s ease;
+}
+
+.room-pie-circle .rp-chart {
+  transition: all 0.3s ease;
+}
+
+.room-pie-circle .rp-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
+}
+
+.room-pie-circle .rp-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.room-pie-circle .rp-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Expanded → rounded rectangle */
+.room-pie-circle.expanded {
+  width: 540px;
+  height: auto;
+  min-height: 310px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  padding: 0;
+}
+
+.room-pie-circle.expanded .rp-header {
+  width: 100%;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-pie-circle.expanded .rp-chart { display: none; }
+.room-pie-circle.expanded .rp-legend { display: none; }
+
+.room-pie-circle .rp-table-area {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  width: 100%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.room-pie-circle.expanded .rp-table-area {
+  opacity: 1;
+  max-height: 500px;
+}
+
+/* ---- Recharts center text ---- */
+.pie-center-label {
+  font-size: 26px;
+  font-weight: 800;
+  fill: var(--text-primary);
+}
+
+.pie-center-sublabel {
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--text-muted);
+}
